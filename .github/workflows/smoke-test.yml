@@ -8,7 +8,7 @@ on:
 jobs:
   smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10           # kill the job if it hangs
+    timeout-minutes: 10           # kill the job if 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
