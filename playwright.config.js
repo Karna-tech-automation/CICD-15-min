@@ -5,11 +5,12 @@ module.exports = defineConfig({
   testDir: './tests',
   timeout: 30000,
   retries: 1,
-  workers: 1,               // smoke tests are small; parallelism not needed
+  workers: 1,
+  
   reporter: [
     ['list'],
     [
-      'playwright-mail-reporter',
+      '@playwright-labs/reporter-email',
       {
         host: process.env.SMTP_HOST,
         port: parseInt(process.env.SMTP_PORT, 10),
@@ -17,14 +18,20 @@ module.exports = defineConfig({
         username: process.env.SMTP_USER,
         password: process.env.SMTP_PASS,
         from: process.env.EMAIL_FROM,
-        to: process.env.EMAIL_TO,          // lakshminathakarna@gmail.com
-        subject: 'OrangeHRM Smoke Test – Every 15 min',
-        linkToResults: process.env.REPORT_URL || '',
-        mailOnSuccess: true,                // send email even when tests pass
-        showError: true
+        to: process.env.EMAIL_TO,
+        
+        // --- The Magic Part ---
+        template: 'shadcn-chart', 
+        // Other options: 'shadcn', 'shadcn-themes', 'shadcn-button'
+        
+        subject: 'OrangeHRM Smoke Test - Report',
+        
+        // This ensures you get an email every 15 minutes, even if it passes
+        statusFilter: ['passed', 'failed', 'timedout', 'interrupted'], 
       }
     ]
   ],
+
   use: {
     baseURL: process.env.BASE_URL,
     headless: true,
