@@ -1,0 +1,16 @@
+{
+  "name": "orangehrm-smoke",
+  "version": "1.0.0",
+  "description": "15-minute smoke test with automated email reporting",
+  "scripts": {
+    "test:smoke": "playwright test tests/smoke.spec.js --config=playwright.config.js",
+    "start:scheduler": "node scheduler.js"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.40.0",
+    "dotenv": "^16.3.1",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.7",
+    "playwright-mail-reporter": "^1.0.0"
+  }
+}
