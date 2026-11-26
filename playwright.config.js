@@ -20,6 +20,8 @@ module.exports = defineConfig({
         from: process.env.EMAIL_FROM,
         to: process.env.EMAIL_TO,
         
+
+        send: 'always', 
         // --- The Magic Part ---
         template: 'shadcn-chart', 
         // Other options: 'shadcn', 'shadcn-themes', 'shadcn-button'
